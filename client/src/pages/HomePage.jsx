@@ -60,7 +60,14 @@ export default function HomePage() {
         <div className="hero-decoration" aria-hidden="true">
           <span className="hero-orbit hero-orbit-one" />
           <span className="hero-orbit hero-orbit-two" />
-          <span className="hero-sparkle">✦</span>
+          <img
+            className="hero-shipper"
+            src="/shipper.png"
+            alt=""
+            onError={(event) => {
+              event.currentTarget.hidden = true;
+            }}
+          />
         </div>
       </section>
       <Card className="search-panel mb-5">

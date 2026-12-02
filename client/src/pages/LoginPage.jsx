@@ -26,11 +26,13 @@ export default function LoginPage() {
   }
 
   return (
-    <Container className="py-5" style={{ maxWidth: '520px' }}>
-      <Card className="border-0 shadow-sm">
+    <Container className="py-5 auth-page" style={{ maxWidth: '520px' }}>
+      <Card className="app-auth-card">
         <Card.Body className="p-4 p-md-5">
+          <div className="auth-mark" aria-hidden="true">D</div>
+          <span className="section-eyebrow">CHÀO MỪNG TRỞ LẠI</span>
           <h1 className="h3 fw-bold mb-2">Đăng nhập</h1>
-          <p className="text-muted mb-4">Đăng nhập để quản lý sản phẩm của bạn.</p>
+          <p className="text-muted mb-4">Đăng nhập để tiếp tục khám phá những sản phẩm yêu thích.</p>
           {error && <Alert variant="danger">{error}</Alert>}
           <Form onSubmit={handleSubmit}>
             <Form.Group className="mb-3">

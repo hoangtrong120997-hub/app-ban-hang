@@ -9,7 +9,7 @@ const sampleProducts = [
     name: 'Tai nghe không dây AirBeat',
     price: 1290000,
     category: 'Phụ kiện',
-    imageUrl: 'https://placehold.co/800x600?text=AirBeat+Headphones',
+    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
     description: 'Tai nghe không dây âm thanh sống động, thiết kế nhẹ và thời lượng pin dài.',
     stock: 25
   },
@@ -17,7 +17,7 @@ const sampleProducts = [
     name: 'Đồng hồ thông minh Active',
     price: 2190000,
     category: 'Điện tử',
-    imageUrl: 'https://placehold.co/800x600?text=Active+Smartwatch',
+    imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
     description: 'Theo dõi vận động, nhịp tim và thông báo hằng ngày trên màn hình sắc nét.',
     stock: 18
   },
@@ -25,7 +25,7 @@ const sampleProducts = [
     name: 'Bình giữ nhiệt Urban',
     price: 390000,
     category: 'Gia dụng',
-    imageUrl: 'https://placehold.co/800x600?text=Urban+Bottle',
+    imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
     description: 'Bình thép không gỉ hai lớp giúp giữ nóng hoặc lạnh cho những chuyến đi.',
     stock: 42
   },
@@ -33,7 +33,7 @@ const sampleProducts = [
     name: 'Balo City Explorer',
     price: 850000,
     category: 'Thời trang',
-    imageUrl: 'https://placehold.co/800x600?text=City+Backpack',
+    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
     description: 'Balo gọn nhẹ với ngăn chống sốc laptop và chất liệu chống thấm nhẹ.',
     stock: 13
   },
@@ -41,7 +41,7 @@ const sampleProducts = [
     name: 'Đèn bàn Lumi',
     price: 560000,
     category: 'Gia dụng',
-    imageUrl: 'https://placehold.co/800x600?text=Lumi+Desk+Lamp',
+    imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
     description: 'Đèn bàn LED với ba mức sáng, phù hợp học tập và làm việc tại nhà.',
     stock: 30
   },
@@ -49,7 +49,7 @@ const sampleProducts = [
     name: 'Loa Bluetooth Mini',
     price: 990000,
     category: 'Điện tử',
-    imageUrl: 'https://placehold.co/800x600?text=Mini+Bluetooth+Speaker',
+    imageUrl: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80',
     description: 'Loa di động nhỏ gọn, kết nối Bluetooth ổn định và âm thanh rõ ràng.',
     stock: 21
   }

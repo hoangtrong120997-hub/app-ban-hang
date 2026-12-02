@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Button, Col, Container, Form, Row, Spinner } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Container, Form, InputGroup, Row, Spinner } from 'react-bootstrap';
 import axiosClient from '../api/axiosClient';
 import ProductCard from '../components/ProductCard';
 
@@ -46,36 +46,68 @@ export default function HomePage() {
 
   return (
     <Container className="py-5">
-      <div className="mb-4">
-        <p className="text-primary fw-semibold mb-2">KHÁM PHÁ BỘ SƯU TẬP</p>
-        <h1 className="display-6 fw-bold">Sản phẩm dành cho bạn</h1>
-        <p className="text-muted">Tìm những món đồ hữu ích cho công việc và cuộc sống mỗi ngày.</p>
+      <section className="hero-banner mb-5">
+        <div className="hero-content">
+          <span className="hero-eyebrow">KHÁM PHÁ BỘ SƯU TẬP</span>
+          <h1>Sản phẩm dành cho bạn</h1>
+          <p>Tìm những món đồ hữu ích cho công việc và cuộc sống mỗi ngày.</p>
+          <div className="hero-benefits">
+            <span><i aria-hidden="true">✓</i> Giao hàng toàn quốc</span>
+            <span><i aria-hidden="true">✓</i> Bảo hành chính hãng</span>
+            <span><i aria-hidden="true">✓</i> Hỗ trợ 24/7</span>
+          </div>
+        </div>
+        <div className="hero-decoration" aria-hidden="true">
+          <span className="hero-orbit hero-orbit-one" />
+          <span className="hero-orbit hero-orbit-two" />
+          <span className="hero-sparkle">✦</span>
+        </div>
+      </section>
+      <Card className="search-panel mb-5">
+        <Card.Body className="p-3 p-md-4">
+          <Form onSubmit={handleSearch}>
+            <Row className="g-3 align-items-center">
+              <Col md={7}>
+                <InputGroup className="search-input-group">
+                  <InputGroup.Text>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.8" />
+                      <path d="m16 16 4.2 4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                  </InputGroup.Text>
+                  <Form.Control
+                    aria-label="Tìm sản phẩm"
+                    placeholder="Tìm theo tên sản phẩm..."
+                    value={searchText}
+                    onChange={(event) => setSearchText(event.target.value)}
+                  />
+                </InputGroup>
+              </Col>
+              <Col md={3}>
+                <Form.Select
+                  aria-label="Lọc danh mục"
+                  value={category}
+                  onChange={(event) => setCategory(event.target.value)}
+                  className="filter-select"
+                >
+                  <option value="">Tất cả danh mục</option>
+                  {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+                </Form.Select>
+              </Col>
+              <Col md={2}>
+                <Button type="submit" className="w-100 button-gradient">Tìm kiếm</Button>
+              </Col>
+            </Row>
+          </Form>
+        </Card.Body>
+      </Card>
+      <div className="section-heading mb-4">
+        <div>
+          <span className="section-eyebrow">TUYỂN CHỌN DÀNH CHO BẠN</span>
+          <h2 className="h3 fw-bold mb-1">Sản phẩm nổi bật</h2>
+        </div>
+        {!loading && <span className="product-count">{products.length} sản phẩm</span>}
       </div>
-      <Form onSubmit={handleSearch} className="mb-4">
-        <Row className="g-2">
-          <Col md={7}>
-            <Form.Control
-              aria-label="Tìm sản phẩm"
-              placeholder="Tìm theo tên sản phẩm..."
-              value={searchText}
-              onChange={(event) => setSearchText(event.target.value)}
-            />
-          </Col>
-          <Col md={3}>
-            <Form.Select
-              aria-label="Lọc danh mục"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-            >
-              <option value="">Tất cả danh mục</option>
-              {categories.map((item) => <option key={item} value={item}>{item}</option>)}
-            </Form.Select>
-          </Col>
-          <Col md={2}>
-            <Button type="submit" className="w-100">Tìm kiếm</Button>
-          </Col>
-        </Row>
-      </Form>
       {error && <Alert variant="danger">{error}</Alert>}
       {loading ? (
         <div className="py-5 text-center"><Spinner animation="border" role="status" /><span className="visually-hidden">Đang tải...</span></div>

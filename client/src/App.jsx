@@ -22,7 +22,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-vh-100 bg-light">
+        <div className="app-shell min-vh-100">
           <AppNavbar />
           <main>
             <Routes>
@@ -38,8 +38,20 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
-          <footer className="border-top py-4 mt-5 bg-white">
-            <Container className="text-center text-muted small">© {new Date().getFullYear()} Demo Giới Thiệu</Container>
+          <footer className="app-footer">
+            <Container className="footer-content">
+              <div className="footer-brand">
+                <span className="footer-brand-icon" aria-hidden="true">D</span>
+                <div>
+                  <strong>Demo Giới Thiệu</strong>
+                  <p>Khám phá những sản phẩm hữu ích, phù hợp với phong cách sống của bạn.</p>
+                </div>
+              </div>
+              <div className="footer-bottom">
+                <span>© {new Date().getFullYear()} Demo Giới Thiệu</span>
+                <span>Chất lượng bạn có thể tin tưởng</span>
+              </div>
+            </Container>
           </footer>
         </div>
       </BrowserRouter>

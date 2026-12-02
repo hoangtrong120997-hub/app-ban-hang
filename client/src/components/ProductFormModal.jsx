@@ -49,7 +49,7 @@ export default function ProductFormModal({ show, product, onHide, onSave }) {
   }
 
   return (
-    <Modal show={show} onHide={onHide} centered>
+    <Modal show={show} onHide={onHide} centered className="product-form-modal">
       <Form onSubmit={handleSubmit}>
         <Modal.Header closeButton>
           <Modal.Title>{product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</Modal.Title>

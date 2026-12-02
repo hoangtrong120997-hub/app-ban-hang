@@ -21,7 +21,7 @@ export default function RegisterPage() {
     setSubmitting(true);
     try {
       await register({ name: form.name, email: form.email, password: form.password });
-      navigate('/manage', { replace: true });
+      navigate('/', { replace: true });
     } catch (registerError) {
       setError(registerError.response?.data?.message || 'Đăng ký thất bại. Vui lòng thử lại.');
     } finally {
@@ -34,7 +34,7 @@ export default function RegisterPage() {
       <Card className="border-0 shadow-sm">
         <Card.Body className="p-4 p-md-5">
           <h1 className="h3 fw-bold mb-2">Tạo tài khoản</h1>
-          <p className="text-muted mb-4">Đăng ký miễn phí để bắt đầu quản lý sản phẩm.</p>
+          <p className="text-muted mb-4">Đăng ký tài khoản để khám phá và theo dõi sản phẩm.</p>
           {error && <Alert variant="danger">{error}</Alert>}
           <Form onSubmit={handleSubmit}>
             <Form.Group className="mb-3">

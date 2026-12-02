@@ -32,7 +32,7 @@ export default function App() {
               <Route path="/register" element={<RegisterPage />} />
               <Route
                 path="/manage"
-                element={<ProtectedRoute><ManageProductsPage /></ProtectedRoute>}
+                element={<ProtectedRoute adminOnly><ManageProductsPage /></ProtectedRoute>}
               />
               <Route path="/home" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFoundPage />} />

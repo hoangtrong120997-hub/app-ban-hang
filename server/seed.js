@@ -63,9 +63,12 @@ async function seed() {
       admin = await User.create({
         name: 'Quản trị viên',
         email: 'admin@example.com',
-        password: '123456'
+        password: '123456',
+        role: 'admin'
       });
     }
+    admin.role = 'admin';
+    await admin.save();
 
     await Product.deleteMany({});
     await Product.insertMany(sampleProducts.map((product) => ({

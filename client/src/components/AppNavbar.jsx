@@ -19,7 +19,7 @@ export default function AppNavbar() {
         <Navbar.Collapse id="main-navigation">
           <Nav className="me-auto">
             <Nav.Link as={NavLink} to="/">Trang chủ</Nav.Link>
-            {user && <Nav.Link as={NavLink} to="/manage">Quản lý sản phẩm</Nav.Link>}
+            {user?.role === 'admin' && <Nav.Link as={NavLink} to="/manage">Quản lý sản phẩm</Nav.Link>}
           </Nav>
           <Nav className="align-items-lg-center gap-2">
             {user ? (

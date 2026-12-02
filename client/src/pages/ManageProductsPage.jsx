@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Container, Spinner, Table } from 'react-bootstrap';
 import axiosClient from '../api/axiosClient';
 import ProductFormModal from '../components/ProductFormModal';
+import { useAuth } from '../context/AuthContext';
 
 const currency = new Intl.NumberFormat('vi-VN', {
   style: 'currency',
@@ -10,6 +11,7 @@ const currency = new Intl.NumberFormat('vi-VN', {
 });
 
 export default function ManageProductsPage() {
+  const { user } = useAuth();
   const [products, setProducts] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -76,7 +78,7 @@ export default function ManageProductsPage() {
           <h1 className="h2 fw-bold mb-1">Quản lý sản phẩm</h1>
           <p className="text-muted mb-0">Thêm, cập nhật hoặc xóa sản phẩm trong danh mục.</p>
         </div>
-        <Button onClick={openCreateModal}>+ Thêm sản phẩm</Button>
+        {user?.role === 'admin' && <Button onClick={openCreateModal}>+ Thêm sản phẩm</Button>}
       </div>
       {notice && <Alert variant="success" dismissible onClose={() => setNotice('')}>{notice}</Alert>}
       {error && <Alert variant="danger" dismissible onClose={() => setError('')}>{error}</Alert>}
@@ -91,7 +93,7 @@ export default function ManageProductsPage() {
                 <th>Danh mục</th>
                 <th>Giá</th>
                 <th>Tồn kho</th>
-                <th className="text-end">Thao tác</th>
+                {user?.role === 'admin' && <th className="text-end">Thao tác</th>}
               </tr>
             </thead>
             <tbody>
@@ -106,14 +108,16 @@ export default function ManageProductsPage() {
                   <td>{product.category}</td>
                   <td>{currency.format(product.price)}</td>
                   <td>{product.stock}</td>
-                  <td className="text-end text-nowrap">
-                    <Button variant="outline-primary" size="sm" className="me-2" onClick={() => openEditModal(product)}>Sửa</Button>
-                    <Button variant="outline-danger" size="sm" onClick={() => deleteProduct(product)}>Xóa</Button>
-                  </td>
+                  {user?.role === 'admin' && (
+                    <td className="text-end text-nowrap">
+                      <Button variant="outline-primary" size="sm" className="me-2" onClick={() => openEditModal(product)}>Sửa</Button>
+                      <Button variant="outline-danger" size="sm" onClick={() => deleteProduct(product)}>Xóa</Button>
+                    </td>
+                  )}
                 </tr>
               ))}
               {products.length === 0 && (
-                <tr><td colSpan="5" className="text-center text-muted py-5">Chưa có sản phẩm nào.</td></tr>
+                <tr><td colSpan={user?.role === 'admin' ? 5 : 4} className="text-center text-muted py-5">Chưa có sản phẩm nào.</td></tr>
               )}
             </tbody>
           </Table>

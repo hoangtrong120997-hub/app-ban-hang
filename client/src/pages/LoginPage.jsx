@@ -16,8 +16,8 @@ export default function LoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      await login(form);
-      navigate(location.state?.from?.pathname || '/manage', { replace: true });
+      const user = await login(form);
+      navigate(location.state?.from?.pathname || (user.role === 'admin' ? '/manage' : '/'), { replace: true });
     } catch (loginError) {
       setError(loginError.response?.data?.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
     } finally {

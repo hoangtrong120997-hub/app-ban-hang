@@ -1,4 +1,4 @@
-# Góc Sản Phẩm
+# Demo Giới Thiệu
 
 Ứng dụng giới thiệu và quản lý sản phẩm full-stack, gồm REST API Express/Mongoose và giao diện React + Vite + Bootstrap 5.
 

@@ -14,7 +14,7 @@ export default function AppNavbar() {
   return (
     <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fw-bold text-primary">Góc Sản Phẩm</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/" className="fw-bold text-primary">Demo Giới Thiệu</Navbar.Brand>
         <Navbar.Toggle aria-controls="main-navigation" />
         <Navbar.Collapse id="main-navigation">
           <Nav className="me-auto">

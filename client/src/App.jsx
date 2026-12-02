@@ -39,7 +39,7 @@ export default function App() {
             </Routes>
           </main>
           <footer className="border-top py-4 mt-5 bg-white">
-            <Container className="text-center text-muted small">© {new Date().getFullYear()} Góc Sản Phẩm</Container>
+            <Container className="text-center text-muted small">© {new Date().getFullYear()} Demo Giới Thiệu</Container>
           </footer>
         </div>
       </BrowserRouter>
